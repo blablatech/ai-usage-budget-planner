@@ -11,4 +11,7 @@ assert.equal(run('estimateCost({requests:0,days:1,input:1,output:0,cached:0,budg
 assert.equal(run('estimateCost('+u+',{input:0,cached:0,output:0}).capacity'),null);
 assert.throws(()=>run('estimateCost({requests:-1,days:1,input:1,output:1,cached:0,budget:0},'+r+')'));
 
+assert.equal(v.costPer1000,3.5);
+assert.equal(run('estimateCost({requests:0,days:1,input:1000,output:500,cached:0,budget:1},{input:2,cached:1,output:4}).costPer1000'),4);
+assert.equal(run('estimateCost({requests:2,days:1,input:1000,output:0,cached:100,budget:1},{input:2,cached:1,output:4}).costPer1000'),1);
 console.log('All tests passed.');
